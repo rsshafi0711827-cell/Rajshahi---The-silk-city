@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Rajshahi — The Silk City</title>
+  <meta name="description" content="A premium, dark-themed multi-page single-file website dedicated to Rajshahi: attractions, culture, history, galleries and travel tips.">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#05060a;
+      --card:#0d1116;
+      --muted:#9aa1a8;
+      --accent:#ffb86b;
+      --accent-2:#6be7ff;
+      --glass: rgba(255,255,255,0.03);
+      --radius:16px;
+      --max-width:1200px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{margin:0;padding:0;font-family:Inter,system-ui,Arial,Helvetica,sans-serif;background:radial-gradient(900px 400px at 10% 10%, rgba(107,231,255,0.03), transparent),var(--bg);color:#e6eef6}
+    a{color:var(--accent);text-decoration:none}
+    header{position:sticky;top:12px;z-index:40;display:flex;align-items:center;justify-content:space-between;padding:14px 22px;max-width:calc(var(--max-width) + 44px);margin:0 auto;background:transparent}
+    .brand{display:flex;gap:12px;align-items:center}
+    .logo{width:56px;height:56px;border-radius:12px;background:linear-gradient(135deg,var(--accent),var(--accent-2));display:flex;align-items:center;justify-content:center;font-weight:800;color:#071018;font-family:Playfair Display}
+    nav{display:flex;gap:16px;align-items:center}
+    nav a{padding:8px 12px;border-radius:10px;color:var(--muted);font-weight:600}
+    nav a.active{color:#fff;background:linear-gradient(90deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));}
+    .container{max-width:var(--max-width);margin:36px auto;padding:0 22px}
+    h1{font-family:Playfair Display,serif;font-size:40px;margin:8px 0}
+    .kicker{font-size:13px;color:var(--accent);letter-spacing:1px;font-weight:700}
+    .hero{display:grid;grid-template-columns:1fr 380px;gap:28px;align-items:center}
+    .hero-card{background:linear-gradient(180deg,var(--glass), transparent);padding:34px;border-radius:var(--radius);box-shadow: 0 8px 40px rgba(2,6,23,0.6);}
+    .muted-sm{color:var(--muted);font-size:13px}
+    .pill{display:inline-block;padding:6px 10px;border-radius:999px;background:rgba(255,255,255,0.02);font-weight:700}
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:22px}
+    .card{background:var(--card);padding:18px;border-radius:14px}
+    section{margin-top:34px}
+    .section-title{display:flex;align-items:end;gap:12px}
+    .section-title h2{margin:0;font-family:Playfair Display;font-size:22px}
+    .gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+    .tile{height:150px;border-radius:10px;background-size:cover;background-position:center;box-shadow: inset 0 0 0 2000px rgba(0,0,0,0.16);cursor:pointer;transition:transform .22s}
+    .tile:hover{transform:translateY(-6px)}
+    .posts{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .post{padding:16px;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent)}
+    footer{margin-top:44px;padding:30px;border-radius:14px;background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);}
+    @media (max-width:1000px){.hero{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,1fr)}.gallery{grid-template-columns:repeat(3,1fr)}.posts{grid-template-columns:repeat(2,1fr)}}
+    @media (max-width:640px){header{padding:10px 12px}nav{display:none}.grid{grid-template-columns:1fr}.gallery{grid-template-columns:repeat(2,1fr)}.posts{grid-template-columns:1fr}h1{font-size:28px}}
+    .modal{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(2,6,23,0.6);z-index:80}
+    .modal.open{display:flex}
+    .modal .box{width:min(900px,95%);background:linear-gradient(180deg,#0b0d10,#090a0c);padding:18px;border-radius:12px}
+    .close-btn{background:transparent;border:0;color:var(--muted);font-size:18px;cursor:pointer}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="logo">RJ</div>
+      <div>
+        <div style="font-weight:800">Rajshahi — The Silk City</div>
+        <div class="muted-sm">Mangoes • Silk • Heritage</div>
+      </div>
+    </div>
+    <nav aria-label="Main Navigation">
+      <a href="#/" class="nav-link active">Home</a>
+      <a href="#/about" class="nav-link">About</a>
+      <a href="#/attractions" class="nav-link">Attractions</a>
+      <a href="#/culture" class="nav-link">Culture</a>
+      <a href="#/history" class="nav-link">History</a>
+      <a href="#/gallery" class="nav-link">Gallery</a>
+      <a href="#/contact" class="nav-link">Contact</a>
+    </nav>
+  </header>
+
+  <main class="container" id="app"></main>
+
+  <div class="modal" id="modal">
+    <div class="box">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+        <strong id="modalTitle">Photo</strong>
+        <button class="close-btn" id="closeModal">✕</button>
+      </div>
+      <div id="modalBody" style="height:520px;border-radius:10px;overflow:hidden;background-size:cover;background-position:center"></div>
+    </div>
+  </div>
+
+  <script>
+    const routes = {
+      '/': homePage,
+      '/about': aboutPage,
+      '/attractions': attractionsPage,
+      '/culture': culturePage,
+      '/history': historyPage,
+      '/gallery': galleryPage,
+      '/contact': contactPage
+    }
+
+    function setActiveNav(path){
+      document.querySelectorAll('.nav-link').forEach(a=>{
+        a.classList.toggle('active', a.getAttribute('href') === '#'+path)
+      })
+    }
+
+    function navigate(){
+      const hash = location.hash.replace('#','') || '/';
+      const route = routes[hash] || notFoundPage;
+      document.getElementById('app').innerHTML = '';
+      setActiveNav(hash);
+      route(document.getElementById('app'));
+      window.scrollTo({top:0,behavior:'smooth'})
+    }
+
+    window.addEventListener('hashchange', navigate);
+    window.addEventListener('load', navigate);
+
+    /* ---------- Pages ---------- */
+    function homePage(root){
+      root.innerHTML = `
+      <div class="hero">
+        <div class="hero-card">
+          <div class="kicker">Welcome to Rajshahi</div>
+          <h1>Rajshahi — Riverside Heritage & Silk</h1>
+          <p class="muted-sm">Explore detailed guides to Rajshahi's monuments, riverfronts, cuisine, markets, and the warm cultural life of the region.</p>
+          <div style="margin-top:18px;display:flex;gap:12px">
+            <button class="pill" onclick="location.hash='#/attractions'">Explore Attractions</button>
+            <button class="pill" onclick="location.hash='#/gallery'">View Gallery</button>
+          </div>
+
+          <div class="grid" style="margin-top:20px">
+            <div class="card"><strong>Varendra Research Museum</strong><div class="muted-sm" style="margin-top:6px">Archaeology & art of the region — extensive collections from ancient Bengal.</div></div>
+            <div class="card"><strong>Puthia Temple Complex</strong><div class="muted-sm" style="margin-top:6px">A remarkable set of Hindu temples with sculpted facades and terracotta work.</div></div>
+            <div class="card"><strong>Bagha Mosque</strong><div class="muted-sm" style="margin-top:6px">15th-century Mughal-era mosque with historic ornamentation.</div></div>
+          </div>
+        </div>
+
+        <aside style="padding:20px;border-radius:14px;background:linear-gradient(180deg, rgba(255,255,255,0.01), transparent);">
+          <div style="font-weight:800;font-size:18px">Quick Facts</div>
+          <div style="margin-top:10px" class="muted-sm">Region: Rajshahi Division</div>
+          <div style="margin-top:8px"><span class="pill">Famous for: Silk & Mangoes</span></div>
+          <div style="margin-top:12px"><a href="#/history">Read Rajshahi's history</a></div>
+        </aside>
+      </div>
+
+      <section>
+        <div class="section-title"><h2>Featured Routes</h2><p class="muted-sm">Handpicked itineraries for different stays</p></div>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px">
+          <div class="card"><strong>1-day city tour</strong><div class="muted-sm">Varendra Museum → Shah Makhdum Shrine → Padma riverfront sunset</div></div>
+          <div class="card"><strong>2-day heritage</strong><div class="muted-sm">Puthia Temples → Bagha Mosque → Local silk workshops</div></div>
+          <div class="card"><strong>3-day relaxed</strong><div class="muted-sm">Explore markets, tea gardens, and riverside villages</div></div>
+        </div>
+      </section>
+
+      <section>
+        <div class="section-title"><h2>Quick Gallery</h2><p class="muted-sm">A small selection — click to enlarge</p></div>
+        <div class="gallery" style="margin-top:12px">
+          ${sampleTilesHTML(8)}
+        </div>
+      </section>
+
+      <footer style="margin-top:26px">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+          <div><div style="font-weight:800">Rajshahi — Premium Guide</div><div class="muted-sm">Demo site • Local stories</div></div>
+          <div style="display:flex;gap:10px;align-items:center"><div class="muted-sm">Follow</div><div style="display:flex;gap:8px"><a href="#">X</a><a href="#">Instagram</a></div></div>
+        </div>
+      </footer>
+      `;
+      attachTileListeners();
+    }
+
+    function aboutPage(root){
+      root.innerHTML = `
+      <div class="hero-card">
+        <div class="kicker">About Rajshahi</div>
+        <h1>About the City</h1>
+        <p class="muted-sm">Rajshahi blends riverside landscapes with centuries of craft traditions — especially silk weaving — and rich agricultural plains famous for mango orchards.</p>
+      </div>
+
+      <section style="margin-top:18px">
+        <div class="card"><h3 style="margin-top:0">Modern Rajshahi</h3><p class="muted-sm">Rajshahi today is an education hub with universities, museums, and a growing cultural scene. Friendly riverfront promenades along the Padma make for peaceful evenings.</p></div>
+      </section>
+      `
+    }
+
+    function attractionsPage(root){
+      root.innerHTML = `
+      <div class="hero-card">
+        <div class="kicker">Attractions</div>
+        <h1>Notable Places to Visit</h1>
+        <p class="muted-sm">Detailed profiles of Rajshahi's top spots — history, visiting tips, and nearby suggestions.</p>
+      </div>
+
+      <section style="margin-top:18px;display:grid;grid-template-columns:1fr 1fr;gap:18px">
+        <div class="card">
+          <h3 style="margin-top:0">Varendra Research Museum</h3>
+          <p class="muted-sm">One of the oldest museums in Bangladesh, housing archaeological finds, sculptures, coins, and terracotta pieces from the greater Varendra region. A must for history lovers.</p>
+          <p class="muted-sm"><strong>Visiting tips:</strong> Allow 1–2 hours. Photography rules vary — look for signage.</p>
+        </div>
+
+        <div class="card">
+          <h3 style="margin-top:0">Puthia Temple Complex</h3>
+          <p class="muted-sm">A complex of Hindu temples located in Puthia village near Rajshahi. Noted for ornate terracotta panels and historic architecture spanning several centuries.</p>
+        </div>
+
+        <div class="card">
+          <h3 style="margin-top:0">Bagha Mosque (Historic)</h3>
+          <p class="muted-sm">Dating from the 16th century, Bagha Mosque is a fine example of early Mughal-influenced architecture with terracotta decoration and a calm rural setting.</p>
+        </div>
+
+        <div class="card">
+          <h3 style="margin-top:0">Padma Riverfront</h3>
+          <p class="muted-sm">Stroll along the Padma riverbank at sunset for sweeping views and boat activity. Ideal for photographers and those looking for a laid-back evening.</p>
+        </div>
+
+        <div class="card">
+          <h3 style="margin-top:0">Rajshahi University & Parks</h3>
+          <p class="muted-sm">The university campus features green spaces, academic heritage, and cultural events. Nearby parks offer quiet afternoons and local eateries.</p>
+        </div>
+
+        <div class="card">
+          <h3 style="margin-top:0">Local Silk Workshops</h3>
+          <p class="muted-sm">Rajshahi is famously associated with high-quality silk and handloom weaving. Many small workshops welcome visitors to see weaving, dyeing and finished textiles.</p>
+        </div>
+      </section>
+      `
+    }
+
+    function culturePage(root){
+      root.innerHTML = `
+      <div class="hero-card">
+        <div class="kicker">Culture</div>
+        <h1>Silk, Mangoes & Local Life</h1>
+        <p class="muted-sm">Rajshahi's identity is tied to its crafts and harvests. Festivals, markets and family-run weaving houses are central to community life.</p>
+      </div>
+
+      <section style="margin-top:18px">
+        <div class="card"><h3 style="margin-top:0">Silk Weaving</h3><p class="muted-sm">Traditional weaving techniques produce fine saris and garments. Visiting a workshop reveals intricate handwork and local color palettes.</p></div>
+        <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:12px">
+          <div class="card"><h3 style="margin-top:0">Food & Markets</h3><p class="muted-sm">Try local snacks, river fish dishes, and seasonal mango delicacies. The markets are lively and excellent for artisanal purchases.</p></div>
+          <div class="card"><h3 style="margin-top:0">Music & Festivals</h3><p class="muted-sm">Local cultural programs, university events, and traditional music keep community life vibrant throughout the year.</p></div>
+        </div>
+      </section>
+      `
+    }
+
+    function historyPage(root){
+      root.innerHTML = `
+      <div class="hero-card">
+        <div class="kicker">History</div>
+        <h1>A Brief History of Rajshahi</h1>
+        <p class="muted-sm">Rajshahi sits in the historic Varendra region, which has been inhabited since ancient times and was influential under early Bengal polities including the Pala and Sena dynasties. Through the medieval period the area saw Islamic influence and mosque-building, while in the colonial era Rajshahi developed as an administrative and trade center with an expanding educational and civic life. In the 20th century the city grew as an agricultural and craft hub — famous for silk and mango production — and played its part in the national movements that led to Bangladesh's independence in 1971. Today, Rajshahi balances a proud cultural heritage with modern educational institutions and riverside urban life.</p>
+      </div>
+
+      <section style="margin-top:18px">
+        <div class="card"><h3 style="margin-top:0">Heritage Preservation</h3><p class="muted-sm">Many historic sites like temples, mosques and the Varendra collections are being actively preserved; visitors are encouraged to respect local conservation rules and support community initiatives.</p></div>
+      </section>
+      `
+    }
+
+    function galleryPage(root){
+      root.innerHTML = `
+      <div class="hero-card">
+        <div class="kicker">Gallery</div>
+        <h1>Photos of Rajshahi</h1>
+        <p class="muted-sm">Carefully chosen images — click to enlarge. Includes a special mini-set of Rajshahi's beautiful road lamps and river-side lighting.</p>
+      </div>
+      <section style="margin-top:18px">
+        <div class="section-title"><h2>Road Lamps — Evening Aesthetic</h2><p class="muted-sm">Street and riverfront lighting add character to Rajshahi's evenings.</p></div>
+        <div class="gallery" style="margin-top:12px">
+          ${lampTilesHTML()}
+        </div>
+
+        <div class="section-title" style="margin-top:18px"><h2>More Scenes</h2><p class="muted-sm">Landscapes, temples and workshops</p></div>
+        <div class="gallery" style="margin-top:12px">
+          ${sampleTilesHTML(8)}
+        </div>
+      </section>
+      `;
+      attachTileListeners();
+    }
+
+    function contactPage(root){
+      root.innerHTML = `
+      <div class="hero-card">
+        <div class="kicker">Contact</div>
+        <h1>Get in Touch</h1>
+        <p class="muted-sm">For collaborations, local guides, or custom itineraries (demo contact).</p>
+        <form onsubmit="event.preventDefault();alert('Demo: message sent')" style="margin-top:12px">
+          <input placeholder="Name" style="width:100%;padding:12px;border-radius:10px;background:#061014;border:1px solid rgba(255,255,255,0.03);color:#e6eef6;margin-bottom:8px">
+          <input placeholder="Email" style="width:100%;padding:12px;border-radius:10px;background:#061014;border:1px solid rgba(255,255,255,0.03);color:#e6eef6;margin-bottom:8px">
+          <textarea placeholder="Message" style="width:100%;padding:12px;border-radius:10px;background:#061014;border:1px solid rgba(255,255,255,0.03);color:#e6eef6;height:140px"></textarea>
+          <button class="pill" style="margin-top:8px">Send Message</button>
+        </form>
+      </div>
+      `
+    }
+
+    function notFoundPage(root){
+      root.innerHTML = `<div class="hero-card"><h1>Page not found</h1><p class="muted-sm">The page you requested does not exist. <a href="#/">Return home</a></p></div>`
+    }
+
+    /* ---------- Helpers & demo images ---------- */
+    function sampleTilesHTML(count=6){
+      const scenes = [
+        'https://images.unsplash.com/photo-1549880338-65ddcdfd017b?auto=format&fit=crop&w=1200&q=60',
+        'https://images.unsplash.com/photo-1505765057202-138b0a0a9f93?auto=format&fit=crop&w=1200&q=60',
+        'https://images.unsplash.com/photo-1509395176047-4a66953fd231?auto=format&fit=crop&w=1200&q=60',
+        'https://images.unsplash.com/photo-1491553895911-0055eca6402d?auto=format&fit=crop&w=1200&q=60',
+        'https://images.unsplash.com/photo-1516483638261-f4dbaf036963?auto=format&fit=crop&w=1200&q=60',
+        'https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1200&q=60'
+      ];
+      let html='';
+      for(let i=0;i<count;i++){
+        const url = scenes[i % scenes.length];
+        html += `<div class="tile" data-src="${url}" style="background-image:url('${url}')"></div>`;
+      }
+      return html;
+    }
+
+    function lampTilesHTML(){
+      // curated lamp / streetlight images (placeholders — replace with local photos if you have them)
+      const lamps = [
+        'https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1200&q=60',
+        'https://images.unsplash.com/photo-1482192596544-9eb780fc7f66?auto=format&fit=crop&w=1200&q=60',
+        'https://images.unsplash.com/photo-1516617442634-75371039cb3f?auto=format&fit=crop&w=1200&q=60',
+        'https://images.unsplash.com/photo-1528909514045-2fa4ac7a08ba?auto=format&fit=crop&w=1200&q=60'
+      ];
+      let html='';
+      lamps.forEach(url=>{ html += `<div class="tile" data-src="${url}" style="background-image:url('${url}')"></div>` });
+      return html;
+    }
+
+    /* Modal image viewer */
+    function attachTileListeners(){
+      document.querySelectorAll('.tile').forEach(tile=>{
+        tile.onclick = ()=>{
+          const src = tile.getAttribute('data-src');
+          document.getElementById('modalTitle').innerText = 'Photo preview';
+          document.getElementById('modalBody').style.backgroundImage = `url('${src}')`;
+          document.getElementById('modal').classList.add('open');
+        }
+      })
+    }
+
+    document.getElementById('closeModal').addEventListener('click', ()=>document.getElementById('modal').classList.remove('open'));
+    document.getElementById('modal').addEventListener('click', (e)=>{ if(e.target.id === 'modal') document.getElementById('modal').classList.remove('open') })
+    window.addEventListener('keydown', (e)=>{ if(e.key === 'Escape') document.getElementById('modal').classList.remove('open') })
+
+  </script>
+</body>
+</html>
